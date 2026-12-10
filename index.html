@@ -1,12 +1,94 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EOD Chart</title>
+</head>
+<body>
+<div id="widget">
+    <header class="head">
+        <form id="symbol-form" class="symbol-form" autocomplete="off">
+            <label class="sr-only" for="symbol-input">Ticker symbol</label>
+            <input id="symbol-input" class="symbol-input" type="text" maxlength="12" spellcheck="false" placeholder="Ticker" />
+            <button type="submit" class="go-btn" aria-label="Load symbol">Go</button>
+            <span id="inst-name" class="inst-name"></span>
+        </form>
+        <div class="hero" aria-live="polite">
+            <span id="hero-price" class="hero-price">–</span>
+            <span id="hero-change" class="chip"></span>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div id="range-group" class="seg" role="group" aria-label="Time range">
+            <button type="button" data-range="1W" aria-pressed="false">1W</button>
+            <button type="button" data-range="1M" aria-pressed="false">1M</button>
+            <button type="button" data-range="3M" aria-pressed="false">3M</button>
+            <button type="button" data-range="6M" aria-pressed="false">6M</button>
+            <button type="button" data-range="YTD" aria-pressed="false">YTD</button>
+            <button type="button" data-range="1Y" aria-pressed="false">1Y</button>
+            <button type="button" data-range="5Y" aria-pressed="false">5Y</button>
+        </div>
+        <div id="type-group" class="seg type-group" role="group" aria-label="Chart type">
+            <button type="button" data-type="area" aria-pressed="true">Area</button>
+            <button type="button" data-type="candle" aria-pressed="false">Candles</button>
+        </div>
+        <div class="dates">
+            <label class="sr-only" for="date-from">From date</label>
+            <input id="date-from" type="date" />
+            <span class="dash" aria-hidden="true">–</span>
+            <label class="sr-only" for="date-to">To date</label>
+            <input id="date-to" type="date" />
+        </div>
+    </div>
+
+    <main class="body">
+        <section id="panel-loading" class="state-panel panel glass no-tilt" aria-label="Loading" aria-busy="true">
+            <div class="skeleton">
+                <div class="sk sk-line sk-a"></div>
+                <div class="sk sk-line sk-b"></div>
+                <div class="sk sk-line sk-c"></div>
+                <div class="sk sk-block"></div>
+            </div>
+        </section>
+
+        <section id="panel-empty" class="state-panel panel glass no-tilt" aria-label="No data">
+            <div class="msg">
+                <p class="msg-title" id="empty-title">No closing prices here</p>
+                <p class="msg-body" id="empty-body">Try a wider range or a different ticker.</p>
+                <button type="button" id="empty-action" class="primary-btn">Widen to 1Y</button>
+            </div>
+        </section>
+
+        <section id="panel-error" class="state-panel panel glass no-tilt" aria-label="Error">
+            <div class="msg" role="alert">
+                <p class="msg-title" id="error-title">Something went wrong</p>
+                <p class="msg-body" id="error-body"></p>
+                <button type="button" id="error-retry" class="primary-btn">Retry</button>
+            </div>
+        </section>
+
+        <section id="panel-connect" class="state-panel panel glass no-tilt" aria-label="Connect required">
+            <div class="msg" role="alert">
+                <p class="msg-title">Connect your data source</p>
+                <p class="msg-body" id="connect-body"></p>
+                <button type="button" id="connect-retry" class="primary-btn">I've connected – retry</button>
+            </div>
+        </section>
+
+        <section id="panel-data" class="state-panel data-panel" aria-label="Chart">
+            <div class="panel glass no-tilt chart-panel">
+                <div id="chart" class="chart" role="img" aria-label="End of day price chart"></div>
+                <div id="tip" class="tip" aria-hidden="true"></div>
+            </div>
+            <div class="meta">
+                <span id="meta-asof" class="asof"></span>
+                <span id="meta-hl" class="hl"></span>
+            </div>
+        </section>
+    </main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
